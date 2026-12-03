@@ -3,7 +3,7 @@
  * Plugin Name:       Mayhob WP Connector
  * Plugin URI:        https://github.com/Abdoo-mayhob/mayhob-wp-connector
  * Description:       Token-gated, audited REST bridge that lets an AI agent read and manage a self-hosted WordPress site. Path-contained file access, raw SQL off by default, full audit log.
- * Version:           1.2.0
+ * Version:           1.3.0
  * Author:            Abdullatif Al-Mayhob
  * Author URI:        https://mayhob.com
  * License:           MIT
@@ -11,6 +11,7 @@
  * Requires at least: 5.6
  * Requires PHP:      7.4
  * Text Domain:       mayhob-wp-connector
+ * Domain Path:       /languages
  * Update URI:        https://github.com/Abdoo-mayhob/mayhob-wp-connector
  *
  * Security rewrite of an MIT-licensed upstream project (RaheesAhmed/wordpress-mcp-server).
@@ -19,7 +20,7 @@
 
 if (!defined('ABSPATH')) exit;
 
-define('MAYHOB_VERSION', '1.2.0');
+define('MAYHOB_VERSION', '1.3.0');
 define('MAYHOB_FILE', __FILE__);
 define('MAYHOB_DIR', plugin_dir_path(__FILE__));
 define('MAYHOB_NS', 'mayhob/v1');
@@ -37,6 +38,11 @@ require_once MAYHOB_DIR . 'includes/shortcodes.php';
 require_once MAYHOB_DIR . 'includes/updater.php';
 require_once MAYHOB_DIR . 'includes/prompt.php';
 require_once MAYHOB_DIR . 'includes/admin.php';
+
+// Translations ship with the plugin (it is not hosted on wordpress.org).
+add_action('init', function () {
+    load_plugin_textdomain('mayhob-wp-connector', false, dirname(plugin_basename(MAYHOB_FILE)) . '/languages');
+});
 
 new MAYHOB_Auth();
 new MAYHOB_FileSystem();

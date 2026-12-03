@@ -23,7 +23,6 @@ class MAYHOB_Settings {
             'full_access'   => false,
             'flags'         => [],
             'allow_ips'     => '',
-            'github_token'  => '',
         ];
     }
 
@@ -81,7 +80,8 @@ class MAYHOB_Settings {
         return trim((string) (defined('MAYHOB_API_ALLOW_IPS') ? MAYHOB_API_ALLOW_IPS : self::get('allow_ips')));
     }
 
+    /** Only needed for a private repository or rate limits, so it is wp-config.php only. */
     public static function github_token() {
-        return trim((string) (defined('MAYHOB_UPDATE_TOKEN') ? MAYHOB_UPDATE_TOKEN : self::get('github_token')));
+        return defined('MAYHOB_UPDATE_TOKEN') ? trim((string) MAYHOB_UPDATE_TOKEN) : '';
     }
 }

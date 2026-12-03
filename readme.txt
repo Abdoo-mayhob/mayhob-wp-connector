@@ -4,7 +4,7 @@ Tags: ai, rest api, developer tools, site management, automation
 Requires at least: 5.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.2.0
+Stable tag: 1.3.0
 License: MIT
 License URI: https://opensource.org/license/mit
 
@@ -18,7 +18,8 @@ It is built for experienced WordPress developers. Anyone holding the access toke
 
 = Features =
 
-* One settings screen under **Tools > Mayhob Connector**: token, permissions, IP allowlist and updates.
+* One settings screen under **Tools > Mayhob Connector**: token, permissions, IP allowlist and update status.
+* English and Arabic, with right-to-left support.
 * A ready-to-copy starter prompt that teaches your agent the API and how to ask for the token safely.
 * File read, list, write, copy, move and delete, limited to `themes`, `plugins`, `uploads` and `mu-plugins`.
 * Database tables and options, with optional raw SQL.
@@ -93,6 +94,11 @@ Its settings are removed. Audit logs and file backups stay in `wp-content`.
 
 == Changelog ==
 
+= 1.3.0 =
+* New: Arabic translation.
+* Simpler permissions: full access ticks and locks every switch.
+* Removed the update settings section. A GitHub token can still be set with `MAYHOB_UPDATE_TOKEN` in wp-config.php.
+
 = 1.2.0 =
 * New: settings screen under Tools for the token, permissions, IP allowlist and update token.
 * New: copiable starter prompt for AI agents.
@@ -111,6 +117,9 @@ Its settings are removed. Audit logs and file backups stay in `wp-content`.
 * First version.
 
 == Upgrade Notice ==
+
+= 1.3.0 =
+Arabic translation and a simpler permissions panel.
 
 = 1.2.0 =
 Adds a settings screen. Constants already in wp-config.php keep working and take priority.

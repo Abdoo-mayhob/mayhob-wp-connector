@@ -14,7 +14,7 @@
  * Decisions:
  * - Releases only. PUC would otherwise fall back to tags or the main branch, shipping code
  *   before the workflow checked it. The attached zip is required for the same reason.
- * - A GitHub token is optional (private repository or rate limits).
+ * - A GitHub token is optional (MAYHOB_UPDATE_TOKEN in wp-config.php).
  * - A git working copy (this folder has .git) can check but never install: an update would
  *   overwrite uncommitted work.
  * - Loaded only in admin, cron and WP-CLI requests.
@@ -95,7 +95,7 @@ class MAYHOB_Updater {
         if (stripos((string) $package, 'Abdoo-mayhob/mayhob-wp-connector') === false) return $reply;
 
         return new WP_Error('mayhob_working_copy',
-            'Mayhob WP Connector is a git working copy on this site. Updating is blocked so local work is not overwritten. Use git instead.');
+            __('Mayhob WP Connector is a git working copy on this site. Updating is blocked so local work is not overwritten. Use git instead.', 'mayhob-wp-connector'));
     }
 
     /** Everything the admin screen shows, as plain data. */
@@ -119,11 +119,11 @@ class MAYHOB_Updater {
     private function explain_error($error) {
         if (!is_array($error)) return '';
         switch ((int) $error['http']) {
-            case 401: return 'GitHub refused the update token (expired or revoked).';
+            case 401: return __('GitHub refused the update token (expired or revoked).', 'mayhob-wp-connector');
             case 403:
-            case 429: return 'GitHub rate limit reached. It retries on its own; a GitHub token avoids it.';
-            case 404: return 'No release found. The repository may have no release yet, or be private and need a token.';
-            default:  return $error['message'] ?: 'Could not reach GitHub.';
+            case 429: return __('GitHub rate limit reached. It retries on its own; a GitHub token avoids it.', 'mayhob-wp-connector');
+            case 404: return __('No release found. The repository may have no release yet, or be private and need a token.', 'mayhob-wp-connector');
+            default:  return $error['message'] ?: __('Could not reach GitHub.', 'mayhob-wp-connector');
         }
     }
 }

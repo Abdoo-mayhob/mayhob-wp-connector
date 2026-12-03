@@ -1,0 +1,324 @@
+# Arabic translation for Mayhob WP Connector.
+msgid ""
+msgstr ""
+"Project-Id-Version: Mayhob WP Connector 1.3.0\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+"X-Domain: mayhob-wp-connector\n"
+
+#. Plugin Name of the plugin
+#: mayhob-wp-connector.php
+msgid "Mayhob WP Connector"
+msgstr "موصل Mayhob لووردبريس"
+
+#. Description of the plugin
+#: mayhob-wp-connector.php
+msgid "Token-gated, audited REST bridge that lets an AI agent read and manage a self-hosted WordPress site. Path-contained file access, raw SQL off by default, full audit log."
+msgstr "واجهة REST محمية برمز وصول ومسجَّلة العمليات، تتيح لوكيل الذكاء الاصطناعي قراءة موقع ووردبريس مستضاف ذاتياً وإدارته. وصول محصور للملفات، وأوامر SQL المباشرة معطلة افتراضياً، مع سجل تدقيق كامل."
+
+#. Author of the plugin
+#: mayhob-wp-connector.php
+msgid "Abdullatif Al-Mayhob"
+msgstr "عبد اللطيف الميهوب"
+
+#: includes/admin.php:34
+msgid "Settings"
+msgstr "الإعدادات"
+
+#: includes/admin.php:41
+msgid "You are not allowed to change these settings."
+msgstr "لا تملك صلاحية تغيير هذه الإعدادات."
+
+#: includes/admin.php:47
+msgid "Not allowed."
+msgstr "غير مسموح."
+
+#: includes/admin.php:48
+msgid "The token is set in wp-config.php."
+msgstr "رمز الوصول معرَّف في ملف wp-config.php."
+
+#: includes/admin.php:131
+msgid "Lets your AI agent read and manage this site through a token-protected, audited REST API."
+msgstr "تتيح لوكيل الذكاء الاصطناعي قراءة هذا الموقع وإدارته عبر واجهة REST محمية برمز وصول ومسجَّلة العمليات."
+
+#: includes/admin.php:134
+msgid "Settings saved."
+msgstr "تم حفظ الإعدادات."
+
+#. translators: %s: list of rejected values.
+#: includes/admin.php:139
+#, php-format
+msgid "The IP allowlist was not changed. These are not valid IP addresses: %s. Other settings were saved."
+msgstr "لم تتغير قائمة عناوين IP المسموحة. هذه ليست عناوين IP صالحة: %s. تم حفظ بقية الإعدادات."
+
+#. translators: %s: list of local host names.
+#: includes/admin.php:145
+#, php-format
+msgid "This page was loaded without HTTPS. The API refuses plain HTTP except on local hosts (%s)."
+msgstr "حُمّلت هذه الصفحة دون HTTPS. ترفض الواجهة اتصال HTTP العادي إلا على المضيفات المحلية (%s)."
+
+#: includes/admin.php:155
+msgid "Save settings"
+msgstr "حفظ الإعدادات"
+
+#. translators: 1: audit log path, 2: backups folder path.
+#: includes/admin.php:163
+#, php-format
+msgid "Audit log: %1$s. File backups: %2$s."
+msgstr "سجل التدقيق: %1$s. النسخ الاحتياطية للملفات: %2$s."
+
+#: includes/admin.php:172
+#: includes/admin.php:370
+msgid "Active"
+msgstr "مفعّل"
+
+#: includes/admin.php:173
+msgid "API off"
+msgstr "الواجهة متوقفة"
+
+#: includes/admin.php:176
+msgid "Access token"
+msgstr "رمز الوصول"
+
+#. translators: 1: constant name, 2: file name.
+#: includes/admin.php:181
+#, php-format
+msgid "Set by %1$s in %2$s. Remove that line to manage the token here."
+msgstr "معرَّف بواسطة %1$s في %2$s. احذف ذلك السطر لإدارة الرمز من هنا."
+
+#. translators: 1: constant name, 2: file name, 3: minimum length.
+#: includes/admin.php:187
+#, php-format
+msgid "%1$s in %2$s is shorter than %3$d characters. Remove that line to manage the token here."
+msgstr "قيمة %1$s في %2$s أقصر من %3$d حرفاً. احذف ذلك السطر لإدارة الرمز من هنا."
+
+#. translators: 1: last characters of the token, 2: date and time.
+#: includes/admin.php:194
+#, php-format
+msgid "Token ending in %1$s, created %2$s."
+msgstr "رمز ينتهي بـ %1$s، أُنشئ في %2$s."
+
+#: includes/admin.php:197
+msgid "No token yet. Every API request is refused until you generate one."
+msgstr "لا يوجد رمز بعد. سيُرفض كل طلب إلى الواجهة حتى تنشئ رمزاً."
+
+#: includes/admin.php:202
+msgid "Copy this token now. Only a hash of it is stored, so it cannot be shown again."
+msgstr "انسخ هذا الرمز الآن. لا يُحفظ منه سوى بصمته المشفرة، لذلك لا يمكن عرضه مرة أخرى."
+
+#: includes/admin.php:205
+msgid "Copy token"
+msgstr "نسخ الرمز"
+
+#: includes/admin.php:206
+msgid "Done"
+msgstr "تم"
+
+#: includes/admin.php:211
+msgid "Replace the current token? Anything using it stops working immediately."
+msgstr "هل تريد استبدال الرمز الحالي؟ كل ما يستخدمه سيتوقف فوراً."
+
+#: includes/admin.php:212
+msgid "Generate new token"
+msgstr "إنشاء رمز جديد"
+
+#: includes/admin.php:212
+msgid "Generate token"
+msgstr "إنشاء رمز"
+
+#: includes/admin.php:215
+msgid "Revoke the token? The API turns off until you generate a new one."
+msgstr "هل تريد إلغاء الرمز؟ ستتوقف الواجهة حتى تنشئ رمزاً جديداً."
+
+#: includes/admin.php:215
+msgid "Revoke"
+msgstr "إلغاء الرمز"
+
+#: includes/admin.php:219
+msgid "The token is a root-level secret. Never paste it into a chat, a screenshot or a commit."
+msgstr "هذا الرمز سر يمنح تحكماً كاملاً. لا تلصقه أبداً في محادثة أو لقطة شاشة أو إيداع (commit)."
+
+#: includes/admin.php:231
+msgid "Permissions"
+msgstr "الصلاحيات"
+
+#: includes/admin.php:236
+msgid "Full access"
+msgstr "وصول كامل"
+
+#: includes/admin.php:238
+msgid "Turns on everything below and removes the raw SQL safety limits."
+msgstr "يفعّل كل ما يلي ويزيل قيود الأمان على أوامر SQL المباشرة."
+
+#: includes/admin.php:261
+msgid "IP allowlist"
+msgstr "عناوين IP المسموحة"
+
+#. translators: %s: IP address.
+#: includes/admin.php:266
+#, php-format
+msgid "Comma-separated IP addresses. Empty means any IP that has the token. Your current IP is %s."
+msgstr "عناوين IP مفصولة بفواصل. تركها فارغة يسمح لأي عنوان يملك الرمز. عنوانك الحالي %s."
+
+#: includes/admin.php:279
+msgid "Starter prompt for your AI agent"
+msgstr "نص البدء لوكيل الذكاء الاصطناعي"
+
+#: includes/admin.php:280
+msgid "Paste this at the start of a session. It explains the API for this site and tells the agent how to ask you for the token safely. It does not contain the token."
+msgstr "الصق هذا النص في بداية الجلسة. يشرح واجهة هذا الموقع ويعلّم الوكيل كيف يطلب منك الرمز بأمان. وهو لا يحتوي على الرمز."
+
+#: includes/admin.php:282
+msgid "Generate a token first, otherwise the requests of the agent will be refused."
+msgstr "أنشئ رمزاً أولاً، وإلا ستُرفض طلبات الوكيل."
+
+#: includes/admin.php:285
+msgid "Copy prompt"
+msgstr "نسخ النص"
+
+#: includes/admin.php:294
+msgid "Plugin updates"
+msgstr "تحديثات الإضافة"
+
+#: includes/admin.php:296
+msgid "Git working copy"
+msgstr "نسخة عمل Git"
+
+#: includes/admin.php:296
+msgid "Updates are detected but installing them is blocked here, so local work is never overwritten."
+msgstr "تُكتشف التحديثات لكن تثبيتها ممنوع هنا، حتى لا يُستبدل العمل المحلي."
+
+#: includes/admin.php:299
+msgid "Last check failed."
+msgstr "فشل آخر فحص."
+
+#. translators: %s: version number.
+#: includes/admin.php:303
+#, php-format
+msgid "Installed version: %s."
+msgstr "الإصدار المثبت: %s."
+
+#. translators: %s: version number.
+#: includes/admin.php:307
+#, php-format
+msgid "Version %s is available."
+msgstr "الإصدار %s متاح."
+
+#: includes/admin.php:308
+msgid "Go to Plugins"
+msgstr "الذهاب إلى الإضافات"
+
+#: includes/admin.php:310
+msgid "No newer release found."
+msgstr "لا يوجد إصدار أحدث."
+
+#. translators: %s: time span, such as "5 mins".
+#: includes/admin.php:314
+#, php-format
+msgid "Last checked %s ago."
+msgstr "آخر فحص قبل %s."
+
+#: includes/admin.php:316
+msgid "Never checked."
+msgstr "لم يُجرَ أي فحص بعد."
+
+#: includes/admin.php:319
+msgid "New versions come from GitHub releases and install like any other plugin update."
+msgstr "تصل الإصدارات الجديدة من إصدارات GitHub وتُثبَّت مثل أي تحديث إضافة آخر."
+
+#: includes/admin.php:324
+msgid "Check now"
+msgstr "افحص الآن"
+
+#. translators: 1: constant name, 2: file name.
+#: includes/admin.php:339
+#, php-format
+msgid "Set by %1$s in %2$s."
+msgstr "معرَّف بواسطة %1$s في %2$s."
+
+#: includes/admin.php:368
+msgid "Copied"
+msgstr "تم النسخ"
+
+#: includes/admin.php:369
+msgid "Press Ctrl+C"
+msgstr "اضغط Ctrl+C"
+
+#: includes/admin.php:371
+msgid "New token created."
+msgstr "تم إنشاء رمز جديد."
+
+#: includes/admin.php:372
+msgid "That did not work."
+msgstr "لم تنجح العملية."
+
+#: includes/admin.php:373
+msgid "Reload the page and try again."
+msgstr "أعد تحميل الصفحة وحاول مجدداً."
+
+#: includes/admin.php:374
+msgid "Full access lets anyone holding the token run unrestricted data changes. Enable it?"
+msgstr "الوصول الكامل يتيح لكل من يملك الرمز إجراء تغييرات غير مقيدة على البيانات. هل تريد تفعيله؟"
+
+#: includes/flags.php:34
+msgid "Raw SQL reads"
+msgstr "قراءة عبر SQL مباشرة"
+
+#: includes/flags.php:34
+msgid "Read any data in the database, including password hashes."
+msgstr "قراءة أي بيانات في قاعدة البيانات، بما فيها بصمات كلمات المرور."
+
+#: includes/flags.php:35
+msgid "Raw SQL writes"
+msgstr "كتابة عبر SQL مباشرة"
+
+#: includes/flags.php:35
+msgid "Insert, update and delete rows in any table."
+msgstr "إضافة الصفوف وتعديلها وحذفها في أي جدول."
+
+#: includes/flags.php:36
+msgid "Write to mu-plugins"
+msgstr "الكتابة في mu-plugins"
+
+#: includes/flags.php:36
+msgid "Add PHP that runs automatically, without activation."
+msgstr "إضافة ملفات PHP تعمل تلقائياً دون تفعيل."
+
+#: includes/flags.php:37
+msgid "Cron scheduling"
+msgstr "جدولة مهام Cron"
+
+#: includes/flags.php:37
+msgid "Schedule and unschedule WP-Cron events."
+msgstr "جدولة أحداث WP-Cron وإلغاؤها."
+
+#: includes/flags.php:38
+msgid "Shortcode execution"
+msgstr "تنفيذ الرموز المختصرة"
+
+#: includes/flags.php:38
+msgid "Run shortcodes through the API."
+msgstr "تشغيل الرموز المختصرة (shortcodes) عبر الواجهة."
+
+#: includes/updater.php:98
+msgid "Mayhob WP Connector is a git working copy on this site. Updating is blocked so local work is not overwritten. Use git instead."
+msgstr "إضافة Mayhob WP Connector في هذا الموقع هي نسخة عمل Git. التحديث ممنوع حتى لا يُستبدل العمل المحلي. استخدم git بدلاً منه."
+
+#: includes/updater.php:122
+msgid "GitHub refused the update token (expired or revoked)."
+msgstr "رفض GitHub رمز التحديث (منتهي الصلاحية أو ملغى)."
+
+#: includes/updater.php:124
+msgid "GitHub rate limit reached. It retries on its own; a GitHub token avoids it."
+msgstr "بلغت حد الطلبات في GitHub. ستُعاد المحاولة تلقائياً، ويمكن تفادي ذلك برمز GitHub."
+
+#: includes/updater.php:125
+msgid "No release found. The repository may have no release yet, or be private and need a token."
+msgstr "لم يُعثر على أي إصدار. قد لا يحتوي المستودع على إصدار بعد، أو أنه خاص ويحتاج إلى رمز."
+
+#: includes/updater.php:126
+msgid "Could not reach GitHub."
+msgstr "تعذر الاتصال بـ GitHub."

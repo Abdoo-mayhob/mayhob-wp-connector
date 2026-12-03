@@ -9,3 +9,4 @@ plugin-update-checker-5.7/** -text
 /.editorconfig   export-ignore
 /.github         export-ignore
 /README.md       export-ignore
+*.mo binary

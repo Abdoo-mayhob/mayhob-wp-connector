@@ -19,14 +19,25 @@ class MAYHOB_Flags {
 
     const FULL_ACCESS_CONSTANT = 'MAYHOB_FULL_ACCESS';
 
-    /** feature => [constant, default, label, description] */
+    /** feature => [constant, default] */
     const FEATURES = [
-        'raw_sql_read'    => ['MAYHOB_ALLOW_RAW_SQL_READ',    false, 'Raw SQL reads',     'SELECT, SHOW, DESCRIBE and EXPLAIN, capped at 500 rows. Can expose any data in the database, including password hashes.'],
-        'raw_sql_write'   => ['MAYHOB_ALLOW_RAW_SQL_WRITE',   false, 'Raw SQL writes',    'INSERT, UPDATE, DELETE and REPLACE. UPDATE and DELETE need a WHERE clause. Can change any table.'],
-        'muplugins_write' => ['MAYHOB_ALLOW_MUPLUGINS_WRITE', false, 'Write to mu-plugins', 'Allows writing PHP into mu-plugins, which runs automatically without activation.'],
-        'cron_write'      => ['MAYHOB_ALLOW_CRON_WRITE',      true,  'Cron scheduling',   'Scheduling and unscheduling WP-Cron events.'],
-        'shortcode_exec'  => ['MAYHOB_ALLOW_SHORTCODE_EXEC',  true,  'Shortcode execution', 'Running shortcodes through the API.'],
+        'raw_sql_read'    => ['MAYHOB_ALLOW_RAW_SQL_READ',    false],
+        'raw_sql_write'   => ['MAYHOB_ALLOW_RAW_SQL_WRITE',   false],
+        'muplugins_write' => ['MAYHOB_ALLOW_MUPLUGINS_WRITE', false],
+        'cron_write'      => ['MAYHOB_ALLOW_CRON_WRITE',      true],
+        'shortcode_exec'  => ['MAYHOB_ALLOW_SHORTCODE_EXEC',  true],
     ];
+
+    /** feature => [label, description], for the admin screen. */
+    public static function labels() {
+        return [
+            'raw_sql_read'    => [__('Raw SQL reads', 'mayhob-wp-connector'),       __('Read any data in the database, including password hashes.', 'mayhob-wp-connector')],
+            'raw_sql_write'   => [__('Raw SQL writes', 'mayhob-wp-connector'),      __('Insert, update and delete rows in any table.', 'mayhob-wp-connector')],
+            'muplugins_write' => [__('Write to mu-plugins', 'mayhob-wp-connector'), __('Add PHP that runs automatically, without activation.', 'mayhob-wp-connector')],
+            'cron_write'      => [__('Cron scheduling', 'mayhob-wp-connector'),     __('Schedule and unschedule WP-Cron events.', 'mayhob-wp-connector')],
+            'shortcode_exec'  => [__('Shortcode execution', 'mayhob-wp-connector'), __('Run shortcodes through the API.', 'mayhob-wp-connector')],
+        ];
+    }
 
     public static function full_access() {
         if (defined(self::FULL_ACCESS_CONSTANT)) return constant(self::FULL_ACCESS_CONSTANT) === true;

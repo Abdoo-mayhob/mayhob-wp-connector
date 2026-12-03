@@ -1,0 +1,339 @@
+# Copyright (C) 2026 Abdullatif Al-Mayhob
+# This file is distributed under the MIT.
+msgid ""
+msgstr ""
+"Project-Id-Version: Mayhob WP Connector 1.3.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/mayhob-wp-connector\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-03T10:32:45+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: mayhob-wp-connector\n"
+
+#. Plugin Name of the plugin
+#: mayhob-wp-connector.php
+msgid "Mayhob WP Connector"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: mayhob-wp-connector.php
+msgid "https://github.com/Abdoo-mayhob/mayhob-wp-connector"
+msgstr ""
+
+#. Description of the plugin
+#: mayhob-wp-connector.php
+msgid "Token-gated, audited REST bridge that lets an AI agent read and manage a self-hosted WordPress site. Path-contained file access, raw SQL off by default, full audit log."
+msgstr ""
+
+#. Author of the plugin
+#: mayhob-wp-connector.php
+msgid "Abdullatif Al-Mayhob"
+msgstr ""
+
+#. Author URI of the plugin
+#: mayhob-wp-connector.php
+msgid "https://mayhob.com"
+msgstr ""
+
+#: includes/admin.php:34
+msgid "Settings"
+msgstr ""
+
+#: includes/admin.php:41
+msgid "You are not allowed to change these settings."
+msgstr ""
+
+#: includes/admin.php:47
+msgid "Not allowed."
+msgstr ""
+
+#: includes/admin.php:48
+msgid "The token is set in wp-config.php."
+msgstr ""
+
+#: includes/admin.php:131
+msgid "Lets your AI agent read and manage this site through a token-protected, audited REST API."
+msgstr ""
+
+#: includes/admin.php:134
+msgid "Settings saved."
+msgstr ""
+
+#. translators: %s: list of rejected values.
+#: includes/admin.php:139
+#, php-format
+msgid "The IP allowlist was not changed. These are not valid IP addresses: %s. Other settings were saved."
+msgstr ""
+
+#. translators: %s: list of local host names.
+#: includes/admin.php:145
+#, php-format
+msgid "This page was loaded without HTTPS. The API refuses plain HTTP except on local hosts (%s)."
+msgstr ""
+
+#: includes/admin.php:155
+msgid "Save settings"
+msgstr ""
+
+#. translators: 1: audit log path, 2: backups folder path.
+#: includes/admin.php:163
+#, php-format
+msgid "Audit log: %1$s. File backups: %2$s."
+msgstr ""
+
+#: includes/admin.php:172
+#: includes/admin.php:370
+msgid "Active"
+msgstr ""
+
+#: includes/admin.php:173
+msgid "API off"
+msgstr ""
+
+#: includes/admin.php:176
+msgid "Access token"
+msgstr ""
+
+#. translators: 1: constant name, 2: file name.
+#: includes/admin.php:181
+#, php-format
+msgid "Set by %1$s in %2$s. Remove that line to manage the token here."
+msgstr ""
+
+#. translators: 1: constant name, 2: file name, 3: minimum length.
+#: includes/admin.php:187
+#, php-format
+msgid "%1$s in %2$s is shorter than %3$d characters. Remove that line to manage the token here."
+msgstr ""
+
+#. translators: 1: last characters of the token, 2: date and time.
+#: includes/admin.php:194
+#, php-format
+msgid "Token ending in %1$s, created %2$s."
+msgstr ""
+
+#: includes/admin.php:197
+msgid "No token yet. Every API request is refused until you generate one."
+msgstr ""
+
+#: includes/admin.php:202
+msgid "Copy this token now. Only a hash of it is stored, so it cannot be shown again."
+msgstr ""
+
+#: includes/admin.php:205
+msgid "Copy token"
+msgstr ""
+
+#: includes/admin.php:206
+msgid "Done"
+msgstr ""
+
+#: includes/admin.php:211
+msgid "Replace the current token? Anything using it stops working immediately."
+msgstr ""
+
+#: includes/admin.php:212
+msgid "Generate new token"
+msgstr ""
+
+#: includes/admin.php:212
+msgid "Generate token"
+msgstr ""
+
+#: includes/admin.php:215
+msgid "Revoke the token? The API turns off until you generate a new one."
+msgstr ""
+
+#: includes/admin.php:215
+msgid "Revoke"
+msgstr ""
+
+#: includes/admin.php:219
+msgid "The token is a root-level secret. Never paste it into a chat, a screenshot or a commit."
+msgstr ""
+
+#: includes/admin.php:231
+msgid "Permissions"
+msgstr ""
+
+#: includes/admin.php:236
+msgid "Full access"
+msgstr ""
+
+#: includes/admin.php:238
+msgid "Turns on everything below and removes the raw SQL safety limits."
+msgstr ""
+
+#: includes/admin.php:261
+msgid "IP allowlist"
+msgstr ""
+
+#. translators: %s: IP address.
+#: includes/admin.php:266
+#, php-format
+msgid "Comma-separated IP addresses. Empty means any IP that has the token. Your current IP is %s."
+msgstr ""
+
+#: includes/admin.php:279
+msgid "Starter prompt for your AI agent"
+msgstr ""
+
+#: includes/admin.php:280
+msgid "Paste this at the start of a session. It explains the API for this site and tells the agent how to ask you for the token safely. It does not contain the token."
+msgstr ""
+
+#: includes/admin.php:282
+msgid "Generate a token first, otherwise the requests of the agent will be refused."
+msgstr ""
+
+#: includes/admin.php:285
+msgid "Copy prompt"
+msgstr ""
+
+#: includes/admin.php:294
+msgid "Plugin updates"
+msgstr ""
+
+#: includes/admin.php:296
+msgid "Git working copy"
+msgstr ""
+
+#: includes/admin.php:296
+msgid "Updates are detected but installing them is blocked here, so local work is never overwritten."
+msgstr ""
+
+#: includes/admin.php:299
+msgid "Last check failed."
+msgstr ""
+
+#. translators: %s: version number.
+#: includes/admin.php:303
+#, php-format
+msgid "Installed version: %s."
+msgstr ""
+
+#. translators: %s: version number.
+#: includes/admin.php:307
+#, php-format
+msgid "Version %s is available."
+msgstr ""
+
+#: includes/admin.php:308
+msgid "Go to Plugins"
+msgstr ""
+
+#: includes/admin.php:310
+msgid "No newer release found."
+msgstr ""
+
+#. translators: %s: time span, such as "5 mins".
+#: includes/admin.php:314
+#, php-format
+msgid "Last checked %s ago."
+msgstr ""
+
+#: includes/admin.php:316
+msgid "Never checked."
+msgstr ""
+
+#: includes/admin.php:319
+msgid "New versions come from GitHub releases and install like any other plugin update."
+msgstr ""
+
+#: includes/admin.php:324
+msgid "Check now"
+msgstr ""
+
+#. translators: 1: constant name, 2: file name.
+#: includes/admin.php:339
+#, php-format
+msgid "Set by %1$s in %2$s."
+msgstr ""
+
+#: includes/admin.php:368
+msgid "Copied"
+msgstr ""
+
+#: includes/admin.php:369
+msgid "Press Ctrl+C"
+msgstr ""
+
+#: includes/admin.php:371
+msgid "New token created."
+msgstr ""
+
+#: includes/admin.php:372
+msgid "That did not work."
+msgstr ""
+
+#: includes/admin.php:373
+msgid "Reload the page and try again."
+msgstr ""
+
+#: includes/admin.php:374
+msgid "Full access lets anyone holding the token run unrestricted data changes. Enable it?"
+msgstr ""
+
+#: includes/flags.php:34
+msgid "Raw SQL reads"
+msgstr ""
+
+#: includes/flags.php:34
+msgid "Read any data in the database, including password hashes."
+msgstr ""
+
+#: includes/flags.php:35
+msgid "Raw SQL writes"
+msgstr ""
+
+#: includes/flags.php:35
+msgid "Insert, update and delete rows in any table."
+msgstr ""
+
+#: includes/flags.php:36
+msgid "Write to mu-plugins"
+msgstr ""
+
+#: includes/flags.php:36
+msgid "Add PHP that runs automatically, without activation."
+msgstr ""
+
+#: includes/flags.php:37
+msgid "Cron scheduling"
+msgstr ""
+
+#: includes/flags.php:37
+msgid "Schedule and unschedule WP-Cron events."
+msgstr ""
+
+#: includes/flags.php:38
+msgid "Shortcode execution"
+msgstr ""
+
+#: includes/flags.php:38
+msgid "Run shortcodes through the API."
+msgstr ""
+
+#: includes/updater.php:98
+msgid "Mayhob WP Connector is a git working copy on this site. Updating is blocked so local work is not overwritten. Use git instead."
+msgstr ""
+
+#: includes/updater.php:122
+msgid "GitHub refused the update token (expired or revoked)."
+msgstr ""
+
+#: includes/updater.php:124
+msgid "GitHub rate limit reached. It retries on its own; a GitHub token avoids it."
+msgstr ""
+
+#: includes/updater.php:125
+msgid "No release found. The repository may have no release yet, or be private and need a token."
+msgstr ""
+
+#: includes/updater.php:126
+msgid "Could not reach GitHub."
+msgstr ""
