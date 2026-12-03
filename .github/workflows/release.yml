@@ -1,0 +1,64 @@
+# Ships a release whenever the plugin version changes on main.
+#
+# To release: bump "Version:" and MAYHOB_VERSION in mayhob-wp-connector.php, bump "Stable tag"
+# and add a changelog entry in readme.txt, then push to main. This workflow:
+#   1. lints on PHP 7.4 and 8.3 and checks the versions agree
+#   2. stops quietly if tag vX.Y.Z already exists
+#   3. builds mayhob-wp-connector.zip (git archive, so .gitattributes export-ignore applies)
+#   4. creates the tag and GitHub release, with the readme changelog entry as notes
+# Installed sites see the update within 12 hours (includes/updater.php).
+
+name: Release
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency: release
+
+jobs:
+  checks:
+    uses: ./.github/workflows/ci.yml
+
+  release:
+    needs: checks
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Read version
+        id: v
+        run: |
+          version=$(bash .github/scripts/version.sh)
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          if git rev-parse -q --verify "refs/tags/v$version" >/dev/null; then
+            echo "v$version already released, nothing to do."
+            echo "new=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "new=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Build zip
+        if: steps.v.outputs.new == 'true'
+        run: git archive --format=zip --prefix=mayhob-wp-connector/ -o mayhob-wp-connector.zip HEAD
+
+      - name: Publish release
+        if: steps.v.outputs.new == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.v.outputs.version }}
+        run: |
+          bash .github/scripts/notes.sh "$VERSION" > "$RUNNER_TEMP/notes.md"
+          gh release create "v$VERSION" mayhob-wp-connector.zip \
+            --target "$GITHUB_SHA" \
+            --title "$VERSION" \
+            --notes-file "$RUNNER_TEMP/notes.md"

@@ -1,0 +1,33 @@
+# Checks every push and pull request. Also reused by the release workflow.
+name: CI
+
+on:
+  push:
+    branches-ignore: [main]
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        php: ['7.4', '8.3']
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+
+      - name: Lint PHP
+        run: |
+          find . -name '*.php' -not -path './plugin-update-checker-5.7/*' -print0 \
+            | xargs -0 -n1 php -l
+
+      - name: Check versions match
+        run: bash .github/scripts/version.sh

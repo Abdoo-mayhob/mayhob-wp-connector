@@ -1,0 +1,16 @@
+# Logs and local release zips (the GitHub workflow builds its own)
+*.log
+*.zip
+
+# Editors and OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Local tooling
+node_modules/
+vendor/
+!plugin-update-checker-5.7/vendor/
+.env

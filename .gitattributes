@@ -1,0 +1,11 @@
+* text=auto eol=lf
+
+# Vendor library: keep its files byte for byte.
+plugin-update-checker-5.7/** -text
+
+# Left out of release zips (git archive). Repository tooling stays in the repo only.
+/.gitignore      export-ignore
+/.gitattributes  export-ignore
+/.editorconfig   export-ignore
+/.github         export-ignore
+/README.md       export-ignore
